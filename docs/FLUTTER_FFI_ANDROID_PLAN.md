@@ -1,7 +1,8 @@
 # Flutter FFI Android 수정 순서
 
-1. **실제 변환 API에 연결**  
-   존재하지 않는 `MorseConverter::Get()` 및 `Convert...` 호출을 제거하고, 영문·한글 변환기(`FLatinAlphabetMorseConverter`, `FHangulMorseConverter`)의 초기화와 `Encode`/`Decode`를 사용합니다.
+1. **실제 변환 API에 연결 (완료)**  
+   존재하지 않는 `MorseConverter::Get()` 및 `Convert...` 호출을 제거하고, 영문·한글 변환기(`FLatinAlphabetMorseConverter`, `FHangulMorseConverter`)의 초기화와 `Encode`/`Decode`를 사용합니다.  
+   언어는 라이브러리가 추측하지 않고 호출 측(Flutter)이 `language` 인자로 지정합니다(`0` = 영문, `1` = 한글). 알 수 없는 값이면 빈 문자열을 반환합니다.
 
 2. **C ABI 헤더 정리**  
    `flutter_interface.h`에는 `extern "C"` 함수 선언만 남기고, 구현은 별도의 `.cpp` 파일로 옮깁니다.
@@ -18,8 +19,8 @@
 6. **Android용 라이브러리 빌드 추가**  
    Android NDK와 CMake로 Android용 `.so`를 빌드합니다. Windows용 `.lib`는 Android에서 사용할 수 없습니다.
 
-7. **중복 헤더 정리**  
-   루트와 `Source`에 중복된 `flutter_interface.h` 중 하나를 정본으로 정하고, 빌드 및 포함 경로를 그에 맞게 조정합니다.
+7. **중복 헤더 정리 (완료)**  
+   Visual Studio 프로젝트가 참조하는 루트의 `flutter_interface.h`만 유지하고, `Source`의 중복 헤더는 제거했습니다.
 
 8. **검증**  
    Android에서 영문·한글 인코딩과 디코딩, 빈 입력, 오류 입력, 메모리 해제 및 반복 호출을 테스트합니다.
