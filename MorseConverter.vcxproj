@@ -139,6 +139,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="flutter_interface.cpp" />
     <ClCompile Include="Source\BinaryConverter\BinaryConverter.cpp" />
     <ClCompile Include="Source\CodeBook\CodeBook.cpp" />
     <ClCompile Include="Source\CodeBook\HangulParserCodeBook\HangulParserCodeBook.cpp" />

@@ -53,6 +53,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="flutter_interface.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
     <ClCompile Include="Source\CodeConverter\CodeConverter.cpp">
       <Filter>Source\CodeConverter</Filter>
     </ClCompile>

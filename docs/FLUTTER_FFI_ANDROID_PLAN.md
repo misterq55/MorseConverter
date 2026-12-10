@@ -4,8 +4,8 @@
    존재하지 않는 `MorseConverter::Get()` 및 `Convert...` 호출을 제거하고, 영문·한글 변환기(`FLatinAlphabetMorseConverter`, `FHangulMorseConverter`)의 초기화와 `Encode`/`Decode`를 사용합니다.  
    언어는 라이브러리가 추측하지 않고 호출 측(Flutter)이 `language` 인자로 지정합니다(`0` = 영문, `1` = 한글). 알 수 없는 값이면 빈 문자열을 반환합니다.
 
-2. **C ABI 헤더 정리**  
-   `flutter_interface.h`에는 `extern "C"` 함수 선언만 남기고, 구현은 별도의 `.cpp` 파일로 옮깁니다.
+2. **C ABI 헤더 정리 (완료)**
+   `flutter_interface.h`에는 C와 C++에서 사용할 수 있는 FFI 함수 선언만 남기고, 구현은 `flutter_interface.cpp`로 옮겼습니다.
 
 3. **FFI 함수 규약 정의**  
    입력과 출력은 UTF-8로 통일하고, 버퍼 크기와 오류 코드를 명시합니다. C++ `wstring`이나 예외를 ABI 너머로 노출하지 않습니다.
