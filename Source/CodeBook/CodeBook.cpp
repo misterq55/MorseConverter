@@ -1,46 +1,38 @@
-﻿#include "CodeBook.h"
-#include <fstream>
-#include <iostream>
+#include "CodeBook.h"
 
 FCodeBook::FCodeBook()
 {
 }
 
-FCodeBook::FCodeBook(const string& jsonPath)
+ECodeBookStatus FCodeBook::Load(const string& InJsonText)
 {
-  std::ifstream input_file(jsonPath);
-  std::string rawJson;
+  JSONCPP_STRING Errors;
+  Json::Value Root;
+  Json::CharReaderBuilder Builder;
+  const std::unique_ptr<Json::CharReader> Reader(Builder.newCharReader());
+  const char* Begin = InJsonText.data();
 
-  if (input_file.is_open())
+  if (!Reader->parse(Begin, Begin + InJsonText.size(), &Root, &Errors) || !Root.isObject())
+    return ECodeBookStatus::InvalidJson;
+
+  const Json::Value& NewFromCode = Root["fromCode"];
+  const Json::Value& NewToCode = Root["toCode"];
+  if (!(NewFromCode.isNull() || NewFromCode.isObject()) || !(NewToCode.isNull() || NewToCode.isObject()))
+    return ECodeBookStatus::InvalidJson;
+
+  FromCode = NewFromCode;
+  ToCode = NewToCode;
+
+  try
   {
-    input_file.seekg(0, std::ios::end);
-    int size = input_file.tellg();
-    rawJson.resize(size);
-    input_file.seekg(0, std::ios::beg);
-    input_file.read(&rawJson[0], size);
+    buildDictionaries();
+  }
+  catch (const Json::Exception&)
+  {
+    return ECodeBookStatus::InvalidJson;
   }
 
-  const auto rawJsonLength = static_cast<int>(rawJson.length());
-  constexpr bool shouldUseOldWay = false;
-  JSONCPP_STRING err;
-  Json::Value root;
-
-  if (shouldUseOldWay) {
-    Json::Reader reader;
-    reader.parse(rawJson, root);
-  }
-  else {
-    Json::CharReaderBuilder builder;
-    const std::unique_ptr<Json::CharReader> reader(builder.newCharReader());
-    if (!reader->parse(rawJson.c_str(), rawJson.c_str() + rawJsonLength, &root,
-      &err)) {
-      std::cout << "error" << std::endl;
-      return;
-    }
-  }
-
-  FromCode = root["fromCode"];
-  ToCode = root["toCode"];
+  return ECodeBookStatus::Ok;
 }
 
 FCodeBook::~FCodeBook()

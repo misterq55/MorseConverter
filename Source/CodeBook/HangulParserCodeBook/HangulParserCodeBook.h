@@ -6,12 +6,14 @@ class FHangulParserCodeBook : public FCodeBook
 {
 public:
   FHangulParserCodeBook();
-  FHangulParserCodeBook(const string& jsonPath);
   virtual ~FHangulParserCodeBook();
 
 public:
   virtual wstring Encode(const int parsedString) override;
   virtual int Decode(const wstring wordValue) override;
+
+protected:
+  virtual void buildDictionaries() override;
 
 private:
   virtual wstring Encode(const wchar_t parsedString) override { return wstring(); }

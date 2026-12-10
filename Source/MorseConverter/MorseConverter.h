@@ -10,8 +10,9 @@ public:
   FMorseConverter();
   virtual ~FMorseConverter();
 
-public:
-  virtual void Initilize();
+protected:
+  // Takes ownership of InCodeBook and deletes the previous codebook.
+  void replaceMorseCodeBook(FCodeBook* InCodeBook);
 
 protected:
   wstring decode_Inner(wstring InCode, FCodeBook* InCodeBook);

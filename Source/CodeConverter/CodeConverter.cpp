@@ -1,4 +1,15 @@
 #include "CodeConverter.h"
+#include "../CodeBook/CodeBookLoader.h"
+
+ECodeBookStatus ICodeConverter::Initilize(const std::vector<FCodeBookPath>& InPaths)
+{
+	FCodeBookTexts Texts;
+	const ECodeBookStatus Status = LoadCodeBookFiles(InPaths, Texts);
+	if (Status != ECodeBookStatus::Ok)
+		return Status;
+
+	return Initilize(Texts);
+}
 
 //wstring ICodeConverter::removeBlankSpaces(wstring InCode, const wstring& LetterInterval, const wstring& SyllableInterval, const wstring& WordInterval)
 //{

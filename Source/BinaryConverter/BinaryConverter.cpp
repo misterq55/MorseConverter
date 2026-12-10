@@ -4,8 +4,9 @@
 #include <sstream>
 using namespace std;
 
-void FBinaryConverter::Initilize()
+ECodeBookStatus FBinaryConverter::Initilize(const FCodeBookTexts& InTexts)
 {
+	return ECodeBookStatus::Ok;
 }
 
 wstring FBinaryConverter::Encode(const wstring& InString)

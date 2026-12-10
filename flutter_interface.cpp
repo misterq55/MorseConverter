@@ -5,6 +5,7 @@
 #include <locale>
 #include <memory>
 #include <string>
+#include <vector>
 
 #include "Source/HangulMorseConverter/HangulMorseConverter.h"
 #include "Source/LatinAlphabetMorseConverter/LatinAlphabetMorseConverter.h"
@@ -22,7 +23,20 @@ std::unique_ptr<ICodeConverter> native_create_converter(int32_t language)
 	else
 		return nullptr;
 
-	converter->Initilize();
+	// Temporary path-based init until the handle API replaces it (5-2).
+	const std::vector<FCodeBookPath> paths = {
+		{ ECodeBookId::EnglishMorse, "Json/MorseEnglishCodeBook.json" },
+		{ ECodeBookId::KoreanMorse, "Json/MorseKoreanCodeBook.json" },
+		{ ECodeBookId::KoreanFirstConsonant, "Json/KoreanConsonantLetterCodeBook.json" },
+		{ ECodeBookId::KoreanMiddleVowel, "Json/KoreanMiddleVowerLetterCodeBook.json" },
+		{ ECodeBookId::KoreanLastConsonant, "Json/KoreanLastConsonantLetterCodeBook.json" },
+		{ ECodeBookId::KoreanJaeumOnly, "Json/KoreanLastJaeumLetterCodeBook.json" },
+		{ ECodeBookId::KoreanMoeumOnly, "Json/KoreanMoeumLetterCodeBook.json" },
+	};
+
+	if (converter->Initilize(paths) != ECodeBookStatus::Ok)
+		return nullptr;
+
 	return converter;
 }
 
@@ -63,6 +77,9 @@ NativeMorseStatus native_convert(
 		}
 
 		std::unique_ptr<ICodeConverter> converter = native_create_converter(language);
+		if (!converter)
+			return NATIVE_MORSE_STATUS_CONVERSION_ERROR;
+
 		std::wstring result = decode
 			? converter->Decode(inputString)
 			: converter->Encode(inputString);

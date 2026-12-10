@@ -9,9 +9,11 @@ FLatinAlphbetMorseCodeBook::FLatinAlphbetMorseCodeBook()
 {
 }
 
-FLatinAlphbetMorseCodeBook::FLatinAlphbetMorseCodeBook(const string& jsonPath)
-  : FMorseCodeBook(jsonPath)
+void FLatinAlphbetMorseCodeBook::buildDictionaries()
 {
+  FromCodeDictionary.clear();
+  ToCodeDictionary.clear();
+
   const int fromCodeSize = FromCode.size();
   const int toCodeSize = ToCode.size();
 

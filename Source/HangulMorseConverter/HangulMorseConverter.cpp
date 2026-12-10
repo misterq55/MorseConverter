@@ -14,11 +14,22 @@ FHangulMorseConverter::~FHangulMorseConverter()
 	delete HangulParser;
 }
 
-void FHangulMorseConverter::Initilize()
+ECodeBookStatus FHangulMorseConverter::Initilize(const FCodeBookTexts& InTexts)
 {
-	MorseCodeBook = new FHangulMorseCodeBook("Json/MorseKoreanCodeBook.json");
-	HangulParser = new FHangulParser();
-	HangulParser->Initilize();
+	std::unique_ptr<FHangulMorseCodeBook> NewCodeBook;
+	ECodeBookStatus Status = CreateCodeBook(InTexts, ECodeBookId::KoreanMorse, NewCodeBook);
+	if (Status != ECodeBookStatus::Ok)
+		return Status;
+
+	std::unique_ptr<FHangulParser> NewParser(new FHangulParser());
+	Status = NewParser->Initilize(InTexts);
+	if (Status != ECodeBookStatus::Ok)
+		return Status;
+
+	replaceMorseCodeBook(NewCodeBook.release());
+	delete HangulParser;
+	HangulParser = NewParser.release();
+	return ECodeBookStatus::Ok;
 }
 
 wstring FHangulMorseConverter::Encode(const wstring& InString)

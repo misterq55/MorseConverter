@@ -16,8 +16,13 @@ FMorseConverter::~FMorseConverter()
 	}
 }
 
-void FMorseConverter::Initilize()
+void FMorseConverter::replaceMorseCodeBook(FCodeBook* InCodeBook)
 {
+	delete MorseCodeBook;
+	MorseCodeBook = InCodeBook;
+}
+
+// Legacy hardcoded dictionaries kept for reference. Codebooks are now loaded from JSON.
 	//FromMorseToEngStringDictionary = new FromMorseDirctionary({
 	//	{7, L'A'}, // 1 2
 	//	{41, L'B'}, // 2 1 1 1
@@ -221,7 +226,6 @@ void FMorseConverter::Initilize()
 
 	//	{L' ', L"/"},
 	//	});
-}
 
 //wstring FMorseConverter::Encode(const wstring& InString)
 //{

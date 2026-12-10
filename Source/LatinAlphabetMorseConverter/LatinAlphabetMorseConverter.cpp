@@ -11,9 +11,15 @@ FLatinAlphabetMorseConverter::~FLatinAlphabetMorseConverter()
 {
 }
 
-void FLatinAlphabetMorseConverter::Initilize()
+ECodeBookStatus FLatinAlphabetMorseConverter::Initilize(const FCodeBookTexts& InTexts)
 {
-	MorseCodeBook = new FLatinAlphbetMorseCodeBook("Json/MorseEnglishCodeBook.json");
+	std::unique_ptr<FLatinAlphbetMorseCodeBook> NewCodeBook;
+	const ECodeBookStatus Status = CreateCodeBook(InTexts, ECodeBookId::EnglishMorse, NewCodeBook);
+	if (Status != ECodeBookStatus::Ok)
+		return Status;
+
+	replaceMorseCodeBook(NewCodeBook.release());
+	return ECodeBookStatus::Ok;
 }
 
 wstring FLatinAlphabetMorseConverter::Encode(const wstring& InString)

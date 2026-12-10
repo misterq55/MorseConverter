@@ -142,6 +142,7 @@
     <ClCompile Include="flutter_interface.cpp" />
     <ClCompile Include="Source\BinaryConverter\BinaryConverter.cpp" />
     <ClCompile Include="Source\CodeBook\CodeBook.cpp" />
+    <ClCompile Include="Source\CodeBook\CodeBookLoader.cpp" />
     <ClCompile Include="Source\CodeBook\HangulParserCodeBook\HangulParserCodeBook.cpp" />
     <ClCompile Include="Source\CodeBook\MorseCodeBook\HangulMorseCodeBook\HangulMorseCodeBook.cpp" />
     <ClCompile Include="Source\CodeBook\MorseCodeBook\LatinAlphbetMorseCodeBook\LatinAlphbetMorseCodeBook.cpp" />
@@ -158,6 +159,8 @@
     <ClInclude Include="flutter_interface.h" />
     <ClInclude Include="Source\BinaryConverter\BinaryConverter.h" />
     <ClInclude Include="Source\CodeBook\CodeBook.h" />
+    <ClInclude Include="Source\CodeBook\CodeBookLoader.h" />
+    <ClInclude Include="Source\CodeBook\CodeBookTypes.h" />
     <ClInclude Include="Source\CodeBook\HangulParserCodeBook\HangulParserCodeBook.h" />
     <ClInclude Include="Source\CodeBook\MorseCodeBook\HangulMorseCodeBook\HangulMorseCodeBook.h" />
     <ClInclude Include="Source\CodeBook\MorseCodeBook\LatinAlphbetMorseCodeBook\LatinAlphbetMorseCodeBook.h" />

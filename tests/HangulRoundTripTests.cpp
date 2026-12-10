@@ -1,5 +1,9 @@
 #include "../flutter_interface.h"
+#include "../Source/BinaryConverter/BinaryConverter.h"
+#include "../Source/CodeBook/CodeBookLoader.h"
+#include "../Source/HangulMorseConverter/HangulMorseConverter.h"
 #include "../Source/HangulParser/HangulParser.h"
+#include "../Source/LatinAlphabetMorseConverter/LatinAlphabetMorseConverter.h"
 
 #include <codecvt>
 #include <iostream>
@@ -44,6 +48,62 @@ namespace
     require(result.find('\0') == std::string::npos, "Output contains a NUL");
     return result;
   }
+
+  std::vector<FCodeBookPath> defaultCodeBookPaths()
+  {
+    return {
+      { ECodeBookId::EnglishMorse, "Json/MorseEnglishCodeBook.json" },
+      { ECodeBookId::KoreanMorse, "Json/MorseKoreanCodeBook.json" },
+      { ECodeBookId::KoreanFirstConsonant, "Json/KoreanConsonantLetterCodeBook.json" },
+      { ECodeBookId::KoreanMiddleVowel, "Json/KoreanMiddleVowerLetterCodeBook.json" },
+      { ECodeBookId::KoreanLastConsonant, "Json/KoreanLastConsonantLetterCodeBook.json" },
+      { ECodeBookId::KoreanJaeumOnly, "Json/KoreanLastJaeumLetterCodeBook.json" },
+      { ECodeBookId::KoreanMoeumOnly, "Json/KoreanMoeumLetterCodeBook.json" },
+    };
+  }
+
+  void testCodeBookInitialization()
+  {
+    const auto paths = defaultCodeBookPaths();
+
+    FLatinAlphabetMorseConverter englishConverter;
+    ICodeConverter& english = englishConverter;
+    require(english.Initilize(paths) == ECodeBookStatus::Ok, "Unused codebook IDs were not ignored");
+    const std::wstring helloMorse = english.Encode(L"HELLO");
+
+    require(english.Initilize(FCodeBookTexts()) == ECodeBookStatus::MissingCodeBook,
+      "Missing English codebook was accepted");
+    for (const char* text : { "{ not json", "[]", "{\"fromCode\": []}", "{\"fromCode\": {\"0\": \"x\"}}" })
+    {
+      FCodeBookTexts texts;
+      texts[ECodeBookId::EnglishMorse] = text;
+      require(english.Initilize(texts) == ECodeBookStatus::InvalidJson, "Invalid codebook JSON was accepted");
+    }
+    require(english.Encode(L"HELLO") == helloMorse, "Failed initialization changed the converter state");
+
+    auto withoutMiddleVowel = paths;
+    withoutMiddleVowel.erase(withoutMiddleVowel.begin() + 3);
+    FHangulMorseConverter koreanConverter;
+    ICodeConverter& korean = koreanConverter;
+    require(korean.Initilize(withoutMiddleVowel) == ECodeBookStatus::MissingCodeBook,
+      "Missing parser codebook was accepted");
+
+    auto duplicated = paths;
+    duplicated.push_back(paths[0]);
+    require(korean.Initilize(duplicated) == ECodeBookStatus::DuplicateCodeBook, "Duplicate codebook was accepted");
+
+    auto unknown = paths;
+    unknown.push_back({ static_cast<ECodeBookId>(99), paths[0].Path });
+    require(korean.Initilize(unknown) == ECodeBookStatus::UnknownCodeBook, "Unknown codebook ID was accepted");
+
+    auto missingFile = paths;
+    missingFile[1].Path = "Json/DoesNotExist.json";
+    require(korean.Initilize(missingFile) == ECodeBookStatus::FileReadFailed, "Missing file was accepted");
+
+    FBinaryConverter binaryConverter;
+    ICodeConverter& binary = binaryConverter;
+    require(binary.Initilize(FCodeBookTexts()) == ECodeBookStatus::Ok, "Binary converter rejected an empty map");
+  }
 }
 
 int main()
@@ -80,16 +140,18 @@ int main()
     roundTrip(L"", NATIVE_MORSE_LANGUAGE_KOREAN);
     roundTrip(L"", NATIVE_MORSE_LANGUAGE_ENGLISH);
 
-    FHangulParser parser;
-    parser.Initilize();
+    FHangulParser parserConverter;
+    ICodeConverter& parser = parserConverter;
+    require(parser.Initilize(defaultCodeBookPaths()) == ECodeBookStatus::Ok, "Parser initialization failed");
     require(parser.Encode(L"\uAC54") == L"\u3131\u3151\u3163|", "Incorrect vowel decomposition");
     require(parser.Encode(L"\uACC4") == L"\u3131\u3155\u3163|", "Incorrect vowel decomposition");
     const auto yae = convert(true, utf8.to_bytes(L"\u3152"), NATIVE_MORSE_LANGUAGE_KOREAN);
     const auto ye = convert(true, utf8.to_bytes(L"\u3156"), NATIVE_MORSE_LANGUAGE_KOREAN);
     require(yae == ". .   . . -" && ye == ". . .   . . -", "Unexpected compound vowel Morse");
+    testCodeBookInitialization();
 
     std::cout << "PASS: 11226 Korean round trips, English, empty input, compound vowels, "
-      "and FFI buffer contracts.\n";
+      "FFI buffer contracts, and codebook initialization errors.\n";
     return 0;
   }
   catch (const std::exception& error)

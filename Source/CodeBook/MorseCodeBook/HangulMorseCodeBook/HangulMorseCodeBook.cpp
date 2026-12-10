@@ -7,9 +7,11 @@ FHangulMorseCodeBook::FHangulMorseCodeBook()
 {
 }
 
-FHangulMorseCodeBook::FHangulMorseCodeBook(const string& jsonPath)
-  : FMorseCodeBook(jsonPath)
+void FHangulMorseCodeBook::buildDictionaries()
 {
+  FromCodeDictionary.clear();
+  ToCodeDictionary.clear();
+
   const int fromCodeSize = FromCode.size();
   const int toCodeSize = ToCode.size();
 

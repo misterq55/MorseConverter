@@ -80,6 +80,9 @@
     <ClCompile Include="Source\CodeBook\CodeBook.cpp">
       <Filter>Source\CodeBook</Filter>
     </ClCompile>
+    <ClCompile Include="Source\CodeBook\CodeBookLoader.cpp">
+      <Filter>Source\CodeBook</Filter>
+    </ClCompile>
     <ClCompile Include="Source\CodeBook\MorseCodeBook\MorseCodeBook.cpp">
       <Filter>Source\CodeBook\MorseCodeBook</Filter>
     </ClCompile>
@@ -122,6 +125,12 @@
       <Filter>Source\LatinAlphabetMorseConverter</Filter>
     </ClInclude>
     <ClInclude Include="Source\CodeBook\CodeBook.h">
+      <Filter>Source\CodeBook</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\CodeBook\CodeBookLoader.h">
+      <Filter>Source\CodeBook</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\CodeBook\CodeBookTypes.h">
       <Filter>Source\CodeBook</Filter>
     </ClInclude>
     <ClInclude Include="Source\CodeBook\MorseCodeBook\MorseCodeBook.h">

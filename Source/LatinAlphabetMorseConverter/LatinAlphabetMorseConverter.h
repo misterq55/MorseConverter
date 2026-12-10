@@ -9,8 +9,7 @@ public:
   virtual ~FLatinAlphabetMorseConverter();
 
 public:
-  virtual void Initilize();
+  virtual ECodeBookStatus Initilize(const FCodeBookTexts& InTexts) override;
   virtual wstring Encode(const wstring& InString);
   virtual wstring Decode(const wstring& InCode);
 };
-

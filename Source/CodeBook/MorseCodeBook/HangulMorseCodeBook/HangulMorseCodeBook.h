@@ -6,7 +6,9 @@ class FHangulMorseCodeBook : public FMorseCodeBook
 {
 public:
   FHangulMorseCodeBook();
-  FHangulMorseCodeBook(const string& jsonPath);
   virtual ~FHangulMorseCodeBook();
+
+protected:
+  virtual void buildDictionaries() override;
 };
 

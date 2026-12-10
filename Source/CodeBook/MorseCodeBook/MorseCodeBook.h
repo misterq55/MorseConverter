@@ -6,7 +6,6 @@ class FMorseCodeBook : public FCodeBook
 {
 public:
   FMorseCodeBook();
-  FMorseCodeBook(const string& jsonPath);
   virtual ~FMorseCodeBook();
 
 public:

@@ -4,6 +4,7 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <vector>
 #include "HangulParser/HangulParser.h"
 #include "MorseConverter/MorseConverter.h"
 #include "LatinAlphabetMorseConverter/LatinAlphabetMorseConverter.h"
@@ -1770,7 +1771,24 @@ int main()
   // ICodeConverter* CodeConverter = new FHangulMorseConverter();
 
   ICodeConverter* CodeConverter = new FBinaryConverter();
-  CodeConverter->Initilize();
+
+  const vector<FCodeBookPath> CodeBookPaths = {
+    { ECodeBookId::EnglishMorse, "Json/MorseEnglishCodeBook.json" },
+    { ECodeBookId::KoreanMorse, "Json/MorseKoreanCodeBook.json" },
+    { ECodeBookId::KoreanFirstConsonant, "Json/KoreanConsonantLetterCodeBook.json" },
+    { ECodeBookId::KoreanMiddleVowel, "Json/KoreanMiddleVowerLetterCodeBook.json" },
+    { ECodeBookId::KoreanLastConsonant, "Json/KoreanLastConsonantLetterCodeBook.json" },
+    { ECodeBookId::KoreanJaeumOnly, "Json/KoreanLastJaeumLetterCodeBook.json" },
+    { ECodeBookId::KoreanMoeumOnly, "Json/KoreanMoeumLetterCodeBook.json" },
+  };
+
+  const ECodeBookStatus InitStatus = CodeConverter->Initilize(CodeBookPaths);
+  if (InitStatus != ECodeBookStatus::Ok)
+  {
+    wcerr << L"Failed to load codebooks. status=" << static_cast<int>(InitStatus) << endl;
+    delete CodeConverter;
+    return 1;
+  }
 
   wstring str;
 

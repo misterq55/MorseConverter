@@ -9,12 +9,6 @@ FMorseCodeBook::FMorseCodeBook()
 {
 }
 
-FMorseCodeBook::FMorseCodeBook(const string& jsonPath)
-  : FCodeBook(jsonPath)
-{
-  
-}
-
 FMorseCodeBook::~FMorseCodeBook()
 {
 }

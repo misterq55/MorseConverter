@@ -2,6 +2,8 @@
 
 #include <string>
 #include <map>
+#include <vector>
+#include "../CodeBook/CodeBookTypes.h"
 
 using std::map;
 using std::wstring;
@@ -17,7 +19,9 @@ enum EInputType
 class ICodeConverter
 {
 public:
-	virtual void Initilize() = 0;
+	// Reads the files and forwards their text to Initilize(const FCodeBookTexts&).
+	virtual ECodeBookStatus Initilize(const std::vector<FCodeBookPath>& InPaths);
+	virtual ECodeBookStatus Initilize(const FCodeBookTexts& InTexts) = 0;
 	virtual wstring Encode(const wstring& InString) = 0;
 	virtual wstring Decode(const wstring& InCode) = 0;
 

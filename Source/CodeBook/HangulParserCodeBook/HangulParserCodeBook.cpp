@@ -7,9 +7,11 @@ FHangulParserCodeBook::FHangulParserCodeBook()
 {
 }
 
-FHangulParserCodeBook::FHangulParserCodeBook(const string& jsonPath)
-  : FCodeBook(jsonPath)
+void FHangulParserCodeBook::buildDictionaries()
 {
+  FromCodeDictionary.clear();
+  ToCodeDictionary.clear();
+
   const int fromCodeSize = FromCode.size();
   const int toCodeSize = ToCode.size();
 
@@ -34,8 +36,6 @@ FHangulParserCodeBook::FHangulParserCodeBook(const string& jsonPath)
       ToCodeDictionary.emplace(key, value);
     }
   }
-
-  int temp = 0;
 }
 
 FHangulParserCodeBook::~FHangulParserCodeBook()

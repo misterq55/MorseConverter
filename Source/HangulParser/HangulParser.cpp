@@ -263,13 +263,41 @@ FHangulParser::~FHangulParser()
 	delete MoeumOnlyCodeBook;
 }
 
-void FHangulParser::Initilize()
+ECodeBookStatus FHangulParser::Initilize(const FCodeBookTexts& InTexts)
 {
-	FirstConsonantCodeBook = new FHangulParserCodeBook("Json/KoreanConsonantLetterCodeBook.json");
-	MiddleVowerCodeBook = new FHangulParserCodeBook("Json/KoreanMiddleVowerLetterCodeBook.json");
-	LastConsonantCodeBook = new FHangulParserCodeBook("Json/KoreanLastConsonantLetterCodeBook.json");
-	JaeumOnlyCodeBook = new FHangulParserCodeBook("Json/KoreanLastJaeumLetterCodeBook.json");
-	MoeumOnlyCodeBook = new FHangulParserCodeBook("Json/KoreanMoeumLetterCodeBook.json");
+	std::unique_ptr<FHangulParserCodeBook> NewFirstConsonant;
+	std::unique_ptr<FHangulParserCodeBook> NewMiddleVowel;
+	std::unique_ptr<FHangulParserCodeBook> NewLastConsonant;
+	std::unique_ptr<FHangulParserCodeBook> NewJaeumOnly;
+	std::unique_ptr<FHangulParserCodeBook> NewMoeumOnly;
+
+	const std::pair<ECodeBookId, std::unique_ptr<FHangulParserCodeBook>*> Targets[] = {
+		{ ECodeBookId::KoreanFirstConsonant, &NewFirstConsonant },
+		{ ECodeBookId::KoreanMiddleVowel, &NewMiddleVowel },
+		{ ECodeBookId::KoreanLastConsonant, &NewLastConsonant },
+		{ ECodeBookId::KoreanJaeumOnly, &NewJaeumOnly },
+		{ ECodeBookId::KoreanMoeumOnly, &NewMoeumOnly },
+	};
+
+	for (const auto& Target : Targets)
+	{
+		const ECodeBookStatus Status = CreateCodeBook(InTexts, Target.first, *Target.second);
+		if (Status != ECodeBookStatus::Ok)
+			return Status;
+	}
+
+	delete FirstConsonantCodeBook;
+	delete MiddleVowerCodeBook;
+	delete LastConsonantCodeBook;
+	delete JaeumOnlyCodeBook;
+	delete MoeumOnlyCodeBook;
+
+	FirstConsonantCodeBook = NewFirstConsonant.release();
+	MiddleVowerCodeBook = NewMiddleVowel.release();
+	LastConsonantCodeBook = NewLastConsonant.release();
+	JaeumOnlyCodeBook = NewJaeumOnly.release();
+	MoeumOnlyCodeBook = NewMoeumOnly.release();
+	return ECodeBookStatus::Ok;
 }
 
 wstring FHangulParser::Encode(const wstring& InString)
