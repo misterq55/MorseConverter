@@ -11,32 +11,7 @@
 
 namespace
 {
-enum NativeMorseLanguage
-{
-	NATIVE_MORSE_LANGUAGE_ENGLISH = 0,
-	NATIVE_MORSE_LANGUAGE_KOREAN = 1,
-};
-
-std::wstring native_from_utf8(const char* input)
-{
-	std::wstring_convert<std::codecvt_utf8<wchar_t>> converter;
-	return converter.from_bytes(input);
-}
-
-char* native_to_utf8(std::wstring value)
-{
-	while (!value.empty() && value.back() == L'\0')
-		value.pop_back();
-
-	std::wstring_convert<std::codecvt_utf8<wchar_t>> converter;
-	const std::string utf8 = converter.to_bytes(value);
-	char* result = new char[utf8.size() + 1];
-	std::copy(utf8.begin(), utf8.end(), result);
-	result[utf8.size()] = '\0';
-	return result;
-}
-
-std::unique_ptr<ICodeConverter> native_create_converter(int language)
+std::unique_ptr<ICodeConverter> native_create_converter(int32_t language)
 {
 	std::unique_ptr<ICodeConverter> converter;
 
@@ -50,33 +25,90 @@ std::unique_ptr<ICodeConverter> native_create_converter(int language)
 	converter->Initilize();
 	return converter;
 }
+
+NativeMorseStatus native_convert(
+	const uint8_t* input,
+	size_t inputSize,
+	int32_t language,
+	uint8_t* output,
+	size_t outputCapacity,
+	size_t* outputSize,
+	bool decode)
+{
+	if (outputSize == nullptr || (input == nullptr && inputSize != 0) ||
+		(output == nullptr && outputCapacity != 0))
+		return NATIVE_MORSE_STATUS_INVALID_ARGUMENT;
+
+	*outputSize = 0;
+
+	if (language != NATIVE_MORSE_LANGUAGE_ENGLISH &&
+		language != NATIVE_MORSE_LANGUAGE_KOREAN)
+		return NATIVE_MORSE_STATUS_INVALID_LANGUAGE;
+
+	if (inputSize == 0)
+		return NATIVE_MORSE_STATUS_OK;
+
+	try
+	{
+		std::wstring_convert<std::codecvt_utf8<wchar_t>> utf8Converter;
+		const char* inputBytes = reinterpret_cast<const char*>(input);
+		std::wstring inputString;
+		try
+		{
+			inputString = utf8Converter.from_bytes(inputBytes, inputBytes + inputSize);
+		}
+		catch (const std::range_error&)
+		{
+			return NATIVE_MORSE_STATUS_INVALID_UTF8;
+		}
+
+		std::unique_ptr<ICodeConverter> converter = native_create_converter(language);
+		std::wstring result = decode
+			? converter->Decode(inputString)
+			: converter->Encode(inputString);
+
+		while (!result.empty() && result.back() == L'\0')
+			result.pop_back();
+
+		const std::string resultUtf8 = utf8Converter.to_bytes(result);
+		*outputSize = resultUtf8.size();
+
+		if (outputCapacity < *outputSize)
+			return NATIVE_MORSE_STATUS_BUFFER_TOO_SMALL;
+
+		if (*outputSize != 0)
+			std::copy(resultUtf8.begin(), resultUtf8.end(), output);
+
+		return NATIVE_MORSE_STATUS_OK;
+	}
+	catch (...)
+	{
+		*outputSize = 0;
+		return NATIVE_MORSE_STATUS_CONVERSION_ERROR;
+	}
+}
 }
 
-extern "C" char* native_ConvertFromMorseCode(const char* morseCharArr, int language)
+extern "C" NativeMorseStatus native_ConvertFromMorseCode(
+	const uint8_t* morseUtf8,
+	size_t morseSize,
+	int32_t language,
+	uint8_t* output,
+	size_t outputCapacity,
+	size_t* outputSize)
 {
-	if (morseCharArr == nullptr || morseCharArr[0] == '\0')
-		return native_to_utf8(std::wstring());
-
-	std::unique_ptr<ICodeConverter> converter = native_create_converter(language);
-	if (!converter)
-		return native_to_utf8(std::wstring());
-
-	return native_to_utf8(converter->Decode(native_from_utf8(morseCharArr)));
+	return native_convert(
+		morseUtf8, morseSize, language, output, outputCapacity, outputSize, true);
 }
 
-extern "C" char* native_ConvertToMorseCode(const char* inputCharArr, int language)
+extern "C" NativeMorseStatus native_ConvertToMorseCode(
+	const uint8_t* inputUtf8,
+	size_t inputSize,
+	int32_t language,
+	uint8_t* output,
+	size_t outputCapacity,
+	size_t* outputSize)
 {
-	if (inputCharArr == nullptr || inputCharArr[0] == '\0')
-		return native_to_utf8(std::wstring());
-
-	std::unique_ptr<ICodeConverter> converter = native_create_converter(language);
-	if (!converter)
-		return native_to_utf8(std::wstring());
-
-	return native_to_utf8(converter->Encode(native_from_utf8(inputCharArr)));
-}
-
-extern "C" void delete_allocated(char* morseCharArr)
-{
-	delete[] morseCharArr;
+	return native_convert(
+		inputUtf8, inputSize, language, output, outputCapacity, outputSize, false);
 }
