@@ -1,6 +1,4 @@
-﻿#define _CRT_SECURE_NO_WARNINGS
-
-#include "HangulMorseCodeBook.h"
+﻿#include "HangulMorseCodeBook.h"
 #include <fstream>
 #include <iostream>
 
@@ -21,17 +19,8 @@ FHangulMorseCodeBook::FHangulMorseCodeBook(const string& jsonPath)
     if (!codeValue.empty())
     {
       int key = codeValue["key"].asInt();
-      string valueCStr = codeValue["value"].asCString();
-
-      wchar_t strUnicode[256] = L"";//{ 0, };
-      char strMultibyte[256] = { 0, };
-
-      strcpy(strMultibyte, valueCStr.c_str());
-      setlocale(LC_ALL, "Korean");//로케일 설정
-      std::mbstowcs(strUnicode, strMultibyte, 256);
-
-      wstring valueWStr(strUnicode);
-      wchar_t value = valueWStr[0];
+      wstring valueWStr = utf8ToWide(codeValue["value"].asString());
+      wchar_t value = valueWStr.empty() ? L'\0' : valueWStr[0];
 
       FromCodeDictionary.emplace(key, value);
     }
@@ -42,28 +31,10 @@ FHangulMorseCodeBook::FHangulMorseCodeBook(const string& jsonPath)
     Json::Value codeValue = ToCode[std::to_string(i)];
     if (!codeValue.empty())
     {
-      string keyCStr = codeValue["key"].asCString();
+      wstring keyStr = utf8ToWide(codeValue["key"].asString());
+      int key = keyStr.empty() ? 0 : keyStr[0];
 
-      wchar_t strUnicode[256] = L"";//{ 0, };
-      char strMultibyte[256] = { 0, };
-
-      strcpy(strMultibyte, keyCStr.c_str());
-      setlocale(LC_ALL, "Korean");//로케일 설정
-      std::mbstowcs(strUnicode, strMultibyte, 256);
-
-      wstring keyStr = wstring(strUnicode);
-      int key = keyStr[0];
-
-      string valueStr = codeValue["value"].asCString();
-
-      wmemset(strUnicode, L' ', 256);
-      memset(strMultibyte, 0, 256);
-
-      strcpy(strMultibyte, valueStr.c_str());
-      setlocale(LC_ALL, "Korean");//로케일 설정
-      std::mbstowcs(strUnicode, strMultibyte, 256);
-
-      wstring value(strUnicode);
+      wstring value = utf8ToWide(codeValue["value"].asString());
       ToCodeDictionary.emplace(key, value);
     }
   }

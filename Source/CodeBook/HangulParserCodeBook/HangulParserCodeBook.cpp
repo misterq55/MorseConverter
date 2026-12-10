@@ -1,6 +1,4 @@
-﻿#define _CRT_SECURE_NO_WARNINGS
-
-#include "HangulParserCodeBook.h"
+﻿#include "HangulParserCodeBook.h"
 #include <fstream>
 #include <iostream>
 
@@ -21,19 +19,7 @@ FHangulParserCodeBook::FHangulParserCodeBook(const string& jsonPath)
     if (!codeValue.empty())
     {
       int key = codeValue["key"].asInt();
-      string str = codeValue["value"].asCString();
-      wstring value;
-      wchar_t strUnicode[256] = L"";//{ 0, };
-      char strMultibyte[256] = { 0, };
-
-      strcpy(strMultibyte, str.c_str());
-      const int len = strlen(strMultibyte);
-      setlocale(LC_ALL, "Korean");//로케일 설정
-      std::mbstowcs(strUnicode, strMultibyte, 256);
-
-      value = wstring(strUnicode);
-      // std::wcout << value << std::endl;
-      // std::cout << str << std::endl;
+      wstring value = utf8ToWide(codeValue["value"].asString());
       FromCodeDictionary.emplace(key, value);
     }
   }
@@ -43,19 +29,8 @@ FHangulParserCodeBook::FHangulParserCodeBook(const string& jsonPath)
     Json::Value codeValue = ToCode[std::to_string(i)];
     if (!codeValue.empty())
     {
-      string str = codeValue["key"].asCString();
-      wstring key;
+      wstring key = utf8ToWide(codeValue["key"].asString());
       int value = codeValue["value"].asInt();
-      wchar_t strUnicode[256] = L"";//{ 0, };
-      char strMultibyte[256] = { 0, };
-
-      strcpy(strMultibyte, str.c_str());
-      const int len = strlen(strMultibyte);
-      setlocale(LC_ALL, "Korean");//로케일 설정
-      std::mbstowcs(strUnicode, strMultibyte, 256);
-
-      key = wstring(strUnicode);    
-      // std::wcout << key << std::endl;
       ToCodeDictionary.emplace(key, value);
     }
   }

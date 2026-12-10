@@ -23,7 +23,9 @@ public:
   virtual int Decode(const wstring wordValue);
 
 protected:
+  static wstring utf8ToWide(const string& utf8);
+
+protected:
   Json::Value FromCode;
   Json::Value ToCode;
 };
-
