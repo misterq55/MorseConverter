@@ -838,7 +838,7 @@ void makeKoreanConsonantLetterCodeBook()
   toCode["1"] = codeValue;
 
   codeValue["key"] = "ㄴ";
-  codeValue["value"] = 0xAE4C;
+  codeValue["value"] = 0xB098;
   toCode["2"] = codeValue;
 
   codeValue["key"] = "ㄷ";
@@ -934,7 +934,7 @@ void makeKoreanMiddleVowerLetterCodeBook()
   fromCode["2"] = codeValue;
 
   codeValue["key"] = 0x54;
-  codeValue["value"] = "ㅒ";
+  codeValue["value"] = "ㅑㅣ";
   fromCode["3"] = codeValue;
 
   codeValue["key"] = 0x70;
@@ -950,7 +950,7 @@ void makeKoreanMiddleVowerLetterCodeBook()
   fromCode["6"] = codeValue;
 
   codeValue["key"] = 0xC4;
-  codeValue["value"] = "ㅖ";
+  codeValue["value"] = "ㅕㅣ";
   fromCode["7"] = codeValue;
 
   codeValue["key"] = 0xE0;
@@ -1019,7 +1019,7 @@ void makeKoreanMiddleVowerLetterCodeBook()
   codeValue["value"] = 0x38;
   toCode["2"] = codeValue;
 
-  codeValue["key"] = "ㅒ";
+  codeValue["key"] = "ㅑㅣ";
   codeValue["value"] = 0x54;
   toCode["3"] = codeValue;
 
@@ -1035,7 +1035,7 @@ void makeKoreanMiddleVowerLetterCodeBook()
   codeValue["value"] = 0xA8;
   toCode["6"] = codeValue;
 
-  codeValue["key"] = "ㅖ";
+  codeValue["key"] = "ㅕㅣ";
   codeValue["value"] = 0xC4;
   toCode["7"] = codeValue;
 
@@ -1349,246 +1349,246 @@ void makeKoreanJaeumLetterCodeBook()
   Json::Value fromCode;
   Json::Value codeValue;
 
-  codeValue["key"] = 'ㄱ';
+  codeValue["key"] = L'ㄱ';
   codeValue["value"] = "ㄱ";
   fromCode["0"] = codeValue;
 
-  codeValue["key"] = 'ㄲ';
+  codeValue["key"] = L'ㄲ';
   codeValue["value"] = "ㄱㄱ";
   fromCode["1"] = codeValue;
 
-  codeValue["key"] = 'ㄳ';
+  codeValue["key"] = L'ㄳ';
   codeValue["value"] = "ㄱㅅ";
   fromCode["2"] = codeValue;
 
-  codeValue["key"] = 'ㄴ';
+  codeValue["key"] = L'ㄴ';
   codeValue["value"] = "ㄴ";
   fromCode["3"] = codeValue;
 
-  codeValue["key"] = 'ㄵ';
+  codeValue["key"] = L'ㄵ';
   codeValue["value"] = "ㄴㅈ";
   fromCode["4"] = codeValue;
 
-  codeValue["key"] = 'ㄶ';
+  codeValue["key"] = L'ㄶ';
   codeValue["value"] = "ㄴㅎ";
   fromCode["5"] = codeValue;
 
-  codeValue["key"] = 'ㄷ';
+  codeValue["key"] = L'ㄷ';
   codeValue["value"] = "ㄷ";
   fromCode["6"] = codeValue;
 
-  codeValue["key"] = 'ㄸ';
+  codeValue["key"] = L'ㄸ';
   codeValue["value"] = "ㄷㄷ";
   fromCode["7"] = codeValue;
 
-  codeValue["key"] = 'ㄹ';
+  codeValue["key"] = L'ㄹ';
   codeValue["value"] = "ㄹ";
   fromCode["8"] = codeValue;
   
-	codeValue["key"] = 'ㄺ';
+	codeValue["key"] = L'ㄺ';
   codeValue["value"] = "ㄹㄱ";
   fromCode["9"] = codeValue;
 
-  codeValue["key"] = 'ㄻ';
+  codeValue["key"] = L'ㄻ';
   codeValue["value"] = "ㄹㅁ";
   fromCode["10"] = codeValue;
 
-  codeValue["key"] = 'ㄼ';
+  codeValue["key"] = L'ㄼ';
   codeValue["value"] = "ㄹㅂ";
   fromCode["11"] = codeValue;
 
-  codeValue["key"] = 'ㄽ';
+  codeValue["key"] = L'ㄽ';
   codeValue["value"] = "ㄹㅅ";
   fromCode["12"] = codeValue;
 
-  codeValue["key"] = 'ㄾ';
+  codeValue["key"] = L'ㄾ';
   codeValue["value"] = "ㄹㅌ";
   fromCode["13"] = codeValue;
 
-  codeValue["key"] = 'ㄿ';
+  codeValue["key"] = L'ㄿ';
   codeValue["value"] = "ㄹㅍ";
   fromCode["14"] = codeValue;
 
-  codeValue["key"] = 'ㅀ';
+  codeValue["key"] = L'ㅀ';
   codeValue["value"] = "ㄹㅎ";
   fromCode["15"] = codeValue;
 
-  codeValue["key"] = 'ㅁ';
+  codeValue["key"] = L'ㅁ';
   codeValue["value"] = "ㅁ";
   fromCode["16"] = codeValue;
 
-  codeValue["key"] = 'ㅂ';
+  codeValue["key"] = L'ㅂ';
   codeValue["value"] = "ㅂ";
   fromCode["17"] = codeValue;
 
-  codeValue["key"] = 'ㅃ';
+  codeValue["key"] = L'ㅃ';
   codeValue["value"] = "ㅂㅂ";
   fromCode["18"] = codeValue;
 
-  codeValue["key"] = 'ㅄ';
+  codeValue["key"] = L'ㅄ';
   codeValue["value"] = "ㅂㅅ";
   fromCode["19"] = codeValue;
 
-  codeValue["key"] = 'ㅅ';
+  codeValue["key"] = L'ㅅ';
   codeValue["value"] = "ㅅ";
   fromCode["20"] = codeValue;
 		
-  codeValue["key"] = 'ㅆ';
+  codeValue["key"] = L'ㅆ';
   codeValue["value"] = "ㅅㅅ";
   fromCode["21"] = codeValue;
 
-  codeValue["key"] = 'ㅇ';
+  codeValue["key"] = L'ㅇ';
   codeValue["value"] = "ㅇ";
   fromCode["22"] = codeValue;
 
-  codeValue["key"] = 'ㅈ';
+  codeValue["key"] = L'ㅈ';
   codeValue["value"] = "ㅈ";
   fromCode["23"] = codeValue;
 
-  codeValue["key"] = 'ㅉ';
+  codeValue["key"] = L'ㅉ';
   codeValue["value"] = "ㅈㅈ";
   fromCode["24"] = codeValue;
 
-  codeValue["key"] = 'ㅊ';
+  codeValue["key"] = L'ㅊ';
   codeValue["value"] = "ㅊ";
   fromCode["25"] = codeValue;
 
-  codeValue["key"] = 'ㅋ';
+  codeValue["key"] = L'ㅋ';
   codeValue["value"] = "ㅋ";
   fromCode["26"] = codeValue;
 
-  codeValue["key"] = 'ㅌ';
+  codeValue["key"] = L'ㅌ';
   codeValue["value"] = "ㅌ";
   fromCode["27"] = codeValue;
 
-  codeValue["key"] = 'ㅍ';
+  codeValue["key"] = L'ㅍ';
   codeValue["value"] = "ㅍ";
   fromCode["28"] = codeValue;
 
-  codeValue["key"] = 'ㅎ';
+  codeValue["key"] = L'ㅎ';
   codeValue["value"] = "ㅎ";
   fromCode["29"] = codeValue;
 
   Json::Value toCode;
 
   codeValue["key"] = "ㄱ";
-  codeValue["value"] = 'ㄱ';
+  codeValue["value"] = L'ㄱ';
   toCode["0"] = codeValue;
 
   codeValue["key"] = "ㄱㄱ";
-  codeValue["value"] = 'ㄲ';
+  codeValue["value"] = L'ㄲ';
   toCode["1"] = codeValue;
 
   codeValue["key"] = "ㄱㅅ";
-  codeValue["value"] = 'ㄳ';
+  codeValue["value"] = L'ㄳ';
   toCode["2"] = codeValue;
 
   codeValue["key"] = "ㄴ";
-  codeValue["value"] = 'ㄴ';
+  codeValue["value"] = L'ㄴ';
   toCode["3"] = codeValue;
 
   codeValue["key"] = "ㄴㅈ";
-  codeValue["value"] = 'ㄵ';
+  codeValue["value"] = L'ㄵ';
   toCode["4"] = codeValue;
 
   codeValue["key"] = "ㄴㅎ";
-  codeValue["value"] = 'ㄶ';
+  codeValue["value"] = L'ㄶ';
   toCode["5"] = codeValue;
 
   codeValue["key"] = "ㄷ";
-  codeValue["value"] = 'ㄷ';
+  codeValue["value"] = L'ㄷ';
   toCode["6"] = codeValue;
 
   codeValue["key"] = "ㄷㄷ";
-  codeValue["value"] = 'ㄸ';
+  codeValue["value"] = L'ㄸ';
   toCode["7"] = codeValue;
 
   codeValue["key"] = "ㄹ";
-  codeValue["value"] = 'ㄹ';
+  codeValue["value"] = L'ㄹ';
   toCode["8"] = codeValue;
   
 	codeValue["key"] = "ㄹㄱ";
-  codeValue["value"] = 'ㄺ';
+  codeValue["value"] = L'ㄺ';
   toCode["9"] = codeValue;
 
   codeValue["key"] = "ㄹㅁ";
-  codeValue["value"] = 'ㄻ';
+  codeValue["value"] = L'ㄻ';
   toCode["10"] = codeValue;
 
   codeValue["key"] = "ㄹㅂ";
-  codeValue["value"] = 'ㄼ';
+  codeValue["value"] = L'ㄼ';
   toCode["11"] = codeValue;
 
   codeValue["key"] = "ㄹㅅ";
-  codeValue["value"] = 'ㄽ';
+  codeValue["value"] = L'ㄽ';
   toCode["12"] = codeValue;
 
   codeValue["key"] = "ㄹㅌ";
-  codeValue["value"] = 'ㄾ';
+  codeValue["value"] = L'ㄾ';
   toCode["13"] = codeValue;
 
   codeValue["key"] = "ㄹㅍ";
-  codeValue["value"] = 'ㄿ';
+  codeValue["value"] = L'ㄿ';
   toCode["14"] = codeValue;
 
   codeValue["key"] = "ㄹㅎ";
-  codeValue["value"] = 'ㅀ';
+  codeValue["value"] = L'ㅀ';
   toCode["15"] = codeValue;
 
   codeValue["key"] = "ㅁ";
-  codeValue["value"] = 'ㅁ';
+  codeValue["value"] = L'ㅁ';
   toCode["16"] = codeValue;
 
   codeValue["key"] = "ㅂ";
-  codeValue["value"] = 'ㅂ';
+  codeValue["value"] = L'ㅂ';
   toCode["17"] = codeValue;
 
   codeValue["key"] = "ㅂㅂ";
-  codeValue["value"] = 'ㅃ';
+  codeValue["value"] = L'ㅃ';
   toCode["18"] = codeValue;
 
   codeValue["key"] = "ㅂㅅ";
-  codeValue["value"] = 'ㅄ';
+  codeValue["value"] = L'ㅄ';
   toCode["19"] = codeValue;
 
   codeValue["key"] = "ㅅ";
-  codeValue["value"] = 'ㅅ';
+  codeValue["value"] = L'ㅅ';
   toCode["20"] = codeValue;
 		
   codeValue["key"] = "ㅅㅅ";
-  codeValue["value"] = 'ㅆ';
+  codeValue["value"] = L'ㅆ';
   toCode["21"] = codeValue;
 
   codeValue["key"] = "ㅇ";
-  codeValue["value"] = 'ㅇ';
+  codeValue["value"] = L'ㅇ';
   toCode["22"] = codeValue;
 
   codeValue["key"] = "ㅈ";
-  codeValue["value"] = 'ㅈ';
+  codeValue["value"] = L'ㅈ';
   toCode["23"] = codeValue;
 
   codeValue["key"] = "ㅈㅈ";
-  codeValue["value"] = 'ㅉ';
+  codeValue["value"] = L'ㅉ';
   toCode["24"] = codeValue;
 
   codeValue["key"] = "ㅊ";
-  codeValue["value"] = 'ㅊ';
+  codeValue["value"] = L'ㅊ';
   toCode["25"] = codeValue;
 
   codeValue["key"] = "ㅋ";
-  codeValue["value"] = 'ㅋ';
+  codeValue["value"] = L'ㅋ';
   toCode["26"] = codeValue;
 
   codeValue["key"] = "ㅌ";
-  codeValue["value"] = 'ㅌ';
+  codeValue["value"] = L'ㅌ';
   toCode["27"] = codeValue;
 
   codeValue["key"] = "ㅍ";
-  codeValue["value"] = 'ㅍ';
+  codeValue["value"] = L'ㅍ';
   toCode["28"] = codeValue;
 
   codeValue["key"] = "ㅎ";
-  codeValue["value"] = 'ㅎ';
+  codeValue["value"] = L'ㅎ';
   toCode["29"] = codeValue;
 
   root["fromCode"] = fromCode;
@@ -1609,87 +1609,87 @@ void makeKoreanMoeumLetterCodeBook()
   Json::Value codeValue;
 
   codeValue["key"] = "ㅏ";
-  codeValue["value"] = 'ㅏ';
+  codeValue["value"] = L'ㅏ';
   toCode["0"] = codeValue;
 
   codeValue["key"] = "ㅐ";
-  codeValue["value"] = 'ㅐ';
+  codeValue["value"] = L'ㅐ';
   toCode["1"] = codeValue;
 
   codeValue["key"] = "ㅑ";
-  codeValue["value"] = 'ㅑ';
+  codeValue["value"] = L'ㅑ';
   toCode["2"] = codeValue;
 
-  codeValue["key"] = "ㅒ";
-  codeValue["value"] = 'ㅒ';
+  codeValue["key"] = "ㅑㅣ";
+  codeValue["value"] = L'ㅒ';
   toCode["3"] = codeValue;
 
   codeValue["key"] = "ㅓ";
-  codeValue["value"] = 'ㅓ';
+  codeValue["value"] = L'ㅓ';
   toCode["4"] = codeValue;
 
   codeValue["key"] = "ㅔ";
-  codeValue["value"] = 'ㅔ';
+  codeValue["value"] = L'ㅔ';
   toCode["5"] = codeValue;
 
   codeValue["key"] = "ㅕ";
-  codeValue["value"] = 'ㅕ';
+  codeValue["value"] = L'ㅕ';
   toCode["6"] = codeValue;
 
-  codeValue["key"] = "ㅖ";
-  codeValue["value"] = 'ㅖ';
+  codeValue["key"] = "ㅕㅣ";
+  codeValue["value"] = L'ㅖ';
   toCode["7"] = codeValue;
 
   codeValue["key"] = "ㅗ";
-  codeValue["value"] = 'ㅗ';
+  codeValue["value"] = L'ㅗ';
   toCode["8"] = codeValue;
   
   codeValue["key"] = "ㅗㅏ";
-  codeValue["value"] = 'ㅘ';
+  codeValue["value"] = L'ㅘ';
   toCode["9"] = codeValue;
 
   codeValue["key"] = "ㅗㅐ";
-  codeValue["value"] = 'ㅙ';
+  codeValue["value"] = L'ㅙ';
   toCode["10"] = codeValue;
 
 	codeValue["key"] = "ㅗㅣ";
-  codeValue["value"] = 'ㅚ';
+  codeValue["value"] = L'ㅚ';
   toCode["11"] = codeValue;
 
   codeValue["key"] = "ㅛ";
-  codeValue["value"] = 'ㅛ';
+  codeValue["value"] = L'ㅛ';
   toCode["12"] = codeValue;
 	
   codeValue["key"] = "ㅜ";
-  codeValue["value"] = 'ㅜ';
-  toCode["13"] = codeValue;
+  codeValue["value"] = L'ㅜ';
+  toCode["19"] = codeValue;
 
   codeValue["key"] = "ㅜㅓ";
-  codeValue["value"] = 'ㅝ';
+  codeValue["value"] = L'ㅝ';
   toCode["13"] = codeValue;
 
   codeValue["key"] = "ㅜㅔ";
-  codeValue["value"] = 'ㅞ';
+  codeValue["value"] = L'ㅞ';
   toCode["14"] = codeValue;
 
   codeValue["key"] = "ㅜㅣ";
-  codeValue["value"] = 'ㅟ';
+  codeValue["value"] = L'ㅟ';
   toCode["15"] = codeValue;
 
   codeValue["key"] = "ㅠ";
-  codeValue["value"] = 'ㅠ';
+  codeValue["value"] = L'ㅠ';
   toCode["16"] = codeValue;
 
 	codeValue["key"] = "ㅡ";
-  codeValue["value"] = 'ㅡ';
+  codeValue["value"] = L'ㅡ';
   toCode["17"] = codeValue;
 
 	codeValue["key"] = "ㅡㅣ";
-  codeValue["value"] = 'ㅢ';
-  toCode["18"] = codeValue;
+  codeValue["value"] = L'ㅢ';
+  toCode["20"] = codeValue;
 
   codeValue["key"] = "ㅣ";
-  codeValue["value"] = 'ㅣ';
+  codeValue["value"] = L'ㅣ';
   toCode["18"] = codeValue;
 
   root["toCode"] = toCode;
