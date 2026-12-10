@@ -17,7 +17,7 @@ Flutter 앱 쪽 연동은 [Flutter FFI Android 가이드](FLUTTER_FFI_ANDROID_GU
 4. **메모리 소유권 명확화 (완료)**
    출력 버퍼는 Flutter가 할당·소유하고 라이브러리는 전달받은 용량 안에서만 기록합니다. 라이브러리 할당 문자열과 `delete_allocated`를 제거해 할당자 간 해제 불일치를 방지합니다.
 
-5. **Android 이식성 확보**  
+5. **Android 이식성 확보 (완료)**  
    코드북의 현재 작업 디렉터리 기준 JSON 경로와 `setlocale("Korean")` 의존성을 제거하거나 Android에서 동작하도록 수정합니다.
 
    한글 JSON은 UTF-8로 통일했고, 한글 코드북 로더는 로캘에 의존하지 않는 `utf8ToWide`를 사용합니다. 단독 자모의 숫자값도 유니코드로 통일했습니다. `ㄴ`의 초성 복원값과 단독 모음 `ㅜ`·`ㅢ`의 누락을 수정했고, `ㅒ`·`ㅖ`는 기존 모스 부호를 사용하는 `ㅑㅣ`·`ㅕㅣ`로 분해합니다. Android에서는 앱이 asset의 JSON 바이트를 `native_CreateConverter`로 넘기며, 라이브러리는 파일 경로를 사용하지 않습니다. 자세한 내용은 [코드북 데이터 주입 구조 변경 계획](CODEBOOK_DATA_INJECTION_PLAN.md)과 [Flutter 연동 가이드](FLUTTER_FFI_ANDROID_GUIDE.md)에 정리했습니다.
