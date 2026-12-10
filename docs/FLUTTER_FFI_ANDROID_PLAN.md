@@ -20,7 +20,7 @@ Flutter 앱 쪽 연동은 [Flutter FFI Android 가이드](FLUTTER_FFI_ANDROID_GU
 5. **Android 이식성 확보**  
    코드북의 현재 작업 디렉터리 기준 JSON 경로와 `setlocale("Korean")` 의존성을 제거하거나 Android에서 동작하도록 수정합니다.
 
-   한글 JSON은 UTF-8로 통일했고, 한글 코드북 로더는 로캘에 의존하지 않는 `utf8ToWide`를 사용합니다. 단독 자모의 숫자값도 유니코드로 통일했습니다. `ㄴ`의 초성 복원값과 단독 모음 `ㅜ`·`ㅢ`의 누락을 수정했고, `ㅒ`·`ㅖ`는 기존 모스 부호를 사용하는 `ㅑㅣ`·`ㅕㅣ`로 분해합니다. Android에서 JSON을 전달·로드하는 경로는 아직 남아 있습니다.
+   한글 JSON은 UTF-8로 통일했고, 한글 코드북 로더는 로캘에 의존하지 않는 `utf8ToWide`를 사용합니다. 단독 자모의 숫자값도 유니코드로 통일했습니다. `ㄴ`의 초성 복원값과 단독 모음 `ㅜ`·`ㅢ`의 누락을 수정했고, `ㅒ`·`ㅖ`는 기존 모스 부호를 사용하는 `ㅑㅣ`·`ㅕㅣ`로 분해합니다. Android에서 JSON을 전달·로드하는 경로는 아직 남아 있으며, 진행 방향은 [코드북 데이터 주입 구조 변경 계획](CODEBOOK_DATA_INJECTION_PLAN.md)에 정리했습니다.
 
    Windows에서는 Visual Studio C++ 빌드 도구가 설치된 상태에서 저장소 루트의 PowerShell로 `.\tests\RunHangulRoundTripTests.ps1`을 실행할 수 있습니다. 한글 음절 11,172자, 호환 자모 51자, 문장 3개와 영문·빈 입력의 왕복 변환 및 FFI 버퍼 규약을 검사합니다. Android 실행 검증을 대체하지는 않습니다.
 
