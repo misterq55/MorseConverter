@@ -199,10 +199,10 @@ C++ 쪽은 null 핸들만 검사하고, 나머지 수명 관리는 Dart가 맡�
 - `ICodeConverter`의 `Initilize()`를 위의 두 함수로 바꾸고, 경로 버전과 파일 로더를 구현합니다.
 - 변환기 2종, 한글 파서, `FBinaryConverter`가 맵 버전을 구현하도록 바꿉니다.
 - `main.cpp`와 `tests\HangulRoundTripTests.cpp`가 `{ID, 파일 경로}` 목록으로 초기화하도록 바꿉니다.
-- `flutter_interface.cpp`는 5-2 전까지 임시로 같은 경로 목록으로 초기화합니다. FFI 시그니처는 5-2에서 바꿉니다.
+- `flutter_interface.cpp`는 5-2 전까지 임시로 같은 경로 목록으로 초기화했습니다. 5-2에서 핸들 API로 교체했습니다.
 - 기존 왕복 테스트(`tests\RunHangulRoundTripTests.ps1`)가 그대로 통과하는지 확인합니다.
 
-### 5-2. FFI 연결
+### 5-2. FFI 연결 (완료)
 
 - `flutter_interface.h`에 코드북 ID 상수, `FCodeBookRawData`, 새 상태 코드, 핸들 생성·해제 함수를 추가하고 변환 함수가 핸들을 받도록 바꿉니다.
 - 생성 함수에서 ID를 검증하고 바이트를 내부 맵으로 복사한 뒤 변환기를 초기화합니다.
