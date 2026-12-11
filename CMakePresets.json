@@ -2,18 +2,34 @@
   "version": 3,
   "configurePresets": [
     {
-      "name": "android-arm64",
-      "displayName": "Android ARM64 (NDK 29)",
-      "description": "Build libmorseconverter.so for Android ARM64.",
+      "name": "android-base",
+      "hidden": true,
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/${presetName}",
       "toolchainFile": "$env{ANDROID_HOME}/ndk/29.0.13599879/build/cmake/android.toolchain.cmake",
       "cacheVariables": {
-        "ANDROID_ABI": "arm64-v8a",
         "ANDROID_PLATFORM": "android-21",
         "ANDROID_STL": "c++_static",
         "BUILD_SHARED_LIBS": "ON",
         "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "android-arm64",
+      "inherits": "android-base",
+      "displayName": "Android ARM64 (NDK 29)",
+      "description": "Build libmorseconverter.so for Android ARM64 devices.",
+      "cacheVariables": {
+        "ANDROID_ABI": "arm64-v8a"
+      }
+    },
+    {
+      "name": "android-x86_64",
+      "inherits": "android-base",
+      "displayName": "Android x86_64 (NDK 29)",
+      "description": "Build libmorseconverter.so for Android x86_64 emulators.",
+      "cacheVariables": {
+        "ANDROID_ABI": "x86_64"
       }
     }
   ],
@@ -21,6 +37,10 @@
     {
       "name": "android-arm64",
       "configurePreset": "android-arm64"
+    },
+    {
+      "name": "android-x86_64",
+      "configurePreset": "android-x86_64"
     }
   ]
 }
