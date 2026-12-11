@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 6,
   "configurePresets": [
     {
       "name": "android-base",
@@ -41,6 +41,29 @@
     {
       "name": "android-x86_64",
       "configurePreset": "android-x86_64"
+    },
+    {
+      "name": "flutter-handoff",
+      "configurePreset": "android-arm64",
+      "targets": [
+        "flutter-handoff"
+      ]
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "flutter-android-handoff",
+      "displayName": "Build and package Flutter Android handoff",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "android-arm64"
+        },
+        {
+          "type": "build",
+          "name": "flutter-handoff"
+        }
+      ]
     }
   ]
 }

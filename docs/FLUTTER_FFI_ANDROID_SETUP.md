@@ -51,14 +51,15 @@ $toolchain = Join-Path $sdk 'ndk\29.0.13599879\build\cmake\android.toolchain.cma
 Test-Path $toolchain -PathType Leaf
 ```
 
-CMake와 Ninja 버전이 출력되고 `Test-Path`가 `True`이면 네이티브 빌드 도구가 준비된 상태입니다. 저장소에는 CMake 프로젝트와 Android preset이 준비되어 있습니다. `android-arm64`는 실기기용이고 `android-x86_64`는 x86_64 에뮬레이터용입니다. 저장소 루트에서 다음 명령으로 두 라이브러리를 구성하고 빌드합니다.
+CMake와 Ninja 버전이 출력되고 `Test-Path`가 `True`이면 네이티브 빌드 도구가 준비된 상태입니다. 저장소에는 CMake 프로젝트와 Android preset이 준비되어 있습니다. `android-arm64`는 실기기용이고 `android-x86_64`는 x86_64 에뮬레이터용입니다. 저장소 루트에서 다음 한 명령으로 두 라이브러리를 구성·빌드하고, Flutter 프로젝트 인계 폴더까지 생성할 수 있습니다.
 
 ```powershell
 $env:Path = "$cmakeBin;$env:Path"
-cmake --preset android-arm64
-cmake --build --preset android-arm64
-cmake --preset android-x86_64
-cmake --build --preset android-x86_64
+cmake --workflow --preset flutter-android-handoff
 ```
 
-산출물은 `build\android-arm64\libmorseconverter.so`와 `build\android-x86_64\libmorseconverter.so`입니다. 각 파일은 Flutter 앱의 `jniLibs\arm64-v8a`와 `jniLibs\x86_64`에 넣습니다. 공통 설정은 숨김 preset `android-base`에 있으며 NDK 29.0.13599879, Android API 21, `c++_static`, Release 빌드를 사용합니다. Flutter 앱의 `minSdk`가 21보다 높으면 `android-base`의 `ANDROID_PLATFORM`을 그 API 수준으로 올립니다. 다른 PC에서 NDK 버전이 다르면 preset의 툴체인 경로를 바꾸고, CMake 버전이나 설치 위치가 다르면 `$cmakeBin`을 해당 SDK 설치 경로에 맞춥니다. 빌드한 파일을 앱에 넣는 방법은 [Flutter FFI Android 연동 가이드](FLUTTER_FFI_ANDROID_GUIDE.md)를 참고합니다.
+빌드 산출물은 `build\android-arm64\libmorseconverter.so`와 `build\android-x86_64\libmorseconverter.so`입니다. 공통 설정은 숨김 preset `android-base`에 있으며 NDK 29.0.13599879, Android API 21, `c++_static`, Release 빌드를 사용합니다. Flutter 앱의 `minSdk`가 21보다 높으면 `android-base`의 `ANDROID_PLATFORM`을 그 API 수준으로 올립니다. 다른 PC에서 NDK 버전이 다르면 preset의 툴체인 경로를 바꾸고, CMake 버전이나 설치 위치가 다르면 `$cmakeBin`을 해당 SDK 설치 경로에 맞춥니다.
+
+workflow가 `.so`에서 디버그 심볼을 제거한 뒤 Flutter 프로젝트에 넘길 파일을 `dist\flutter`에 모읍니다.
+
+`dist\flutter`에는 `android\app\src\main\jniLibs\<ABI>\libmorseconverter.so`, `assets\codebooks\*.json`, `lib\native\morse_converter.dart`, `README.md`, `native_reference`(헤더와 상세 연동 가이드)가 생성됩니다. README의 Copilot 작업 지시에 따라 기존 Flutter 프로젝트에 해당 폴더들을 병합합니다. 앱에서 사용하는 상세 내용은 [Flutter FFI Android 연동 가이드](FLUTTER_FFI_ANDROID_GUIDE.md)를 참고합니다.
