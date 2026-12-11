@@ -51,4 +51,12 @@ $toolchain = Join-Path $sdk 'ndk\29.0.13599879\build\cmake\android.toolchain.cma
 Test-Path $toolchain -PathType Leaf
 ```
 
-CMake와 Ninja 버전이 출력되고 `Test-Path`가 `True`이면 네이티브 빌드 도구가 준비된 상태입니다. 다음은 [작업 계획의 6번](FLUTTER_FFI_ANDROID_PLAN.md)에 따라 `CMakeLists.txt`를 추가하고, 앱의 `minSdk`에 맞는 API 수준과 대상 ABI를 지정해 `.so`를 빌드하는 작업입니다. 빌드한 파일을 앱에 넣는 방법은 [Flutter FFI Android 연동 가이드](FLUTTER_FFI_ANDROID_GUIDE.md)를 참고합니다.
+CMake와 Ninja 버전이 출력되고 `Test-Path`가 `True`이면 네이티브 빌드 도구가 준비된 상태입니다. 저장소에는 CMake 프로젝트와 ARM64 preset이 준비되어 있습니다. 저장소 루트에서 다음 명령으로 Android ARM64 라이브러리를 구성하고 빌드합니다.
+
+```powershell
+$env:Path = "$cmakeBin;$env:Path"
+cmake --preset android-arm64
+cmake --build --preset android-arm64
+```
+
+산출물은 `build\android-arm64\libmorseconverter.so`입니다. preset은 NDK 29.0.13599879, Android API 21, ARM64 및 Release 빌드를 사용합니다. Flutter 앱의 `minSdk`가 21보다 높으면 preset의 `ANDROID_PLATFORM`을 그 API 수준으로 올립니다. 다른 PC에서 NDK 버전이 다르면 preset의 툴체인 경로를 바꾸고, CMake 버전이나 설치 위치가 다르면 `$cmakeBin`을 해당 SDK 설치 경로에 맞춥니다. 빌드한 파일을 앱에 넣는 방법은 [Flutter FFI Android 연동 가이드](FLUTTER_FFI_ANDROID_GUIDE.md)를 참고합니다.

@@ -24,9 +24,8 @@ Flutter 앱 쪽 연동은 [Flutter FFI Android 가이드](FLUTTER_FFI_ANDROID_GU
 
    Windows에서는 Visual Studio C++ 빌드 도구가 설치된 상태에서 저장소 루트의 PowerShell로 `.\tests\RunHangulRoundTripTests.ps1`을 실행할 수 있습니다. 한글 음절 11,172자, 호환 자모 51자, 문장 3개와 영문·빈 입력의 왕복 변환 및 FFI 버퍼 규약을 검사합니다. Android 실행 검증을 대체하지는 않습니다.
 
-6. **Android용 라이브러리 빌드 추가**  
-   Android NDK와 CMake로 Android용 `.so`를 빌드합니다. Windows용 `.lib`는 Android에서 사용할 수 없습니다.
-   빌드에 필요한 도구는 [Windows 개발 환경 설정 가이드](FLUTTER_FFI_ANDROID_SETUP.md)에 따라 준비합니다.
+6. **Android용 라이브러리 빌드 추가 (완료)**
+   공통 소스 목록을 사용하는 `CMakeLists.txt`와 Android ARM64용 `CMakePresets.json`을 추가했습니다. NDK 29.0.13599879로 `build\android-arm64\libmorseconverter.so`를 생성하며, Windows용 `.lib`는 Android에서 사용할 수 없습니다. 도구 설치와 빌드 방법은 [Windows 개발 환경 설정 가이드](FLUTTER_FFI_ANDROID_SETUP.md)를 참고합니다.
 
 7. **중복 헤더 정리 (완료)**  
    Visual Studio 프로젝트가 참조하는 루트의 `flutter_interface.h`만 유지하고, `Source`의 중복 헤더는 제거했습니다.
