@@ -27,9 +27,5 @@ public:
 
 	ICodeConverter() {}
 	virtual ~ICodeConverter() {}
-
-//protected:
-//	wstring removeBlankSpaces(wstring InCode, const wstring& LetterInterval, const wstring& SyllableInterval, const wstring& WordInterval);
-//	wstring addBlankSpaces(wstring InString, const wstring& LetterInterval, const wstring& SyllableInterval, const wstring& WordInterval);
 };
 
