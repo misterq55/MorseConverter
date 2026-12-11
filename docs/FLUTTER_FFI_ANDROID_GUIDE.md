@@ -4,6 +4,8 @@
 
 ## 1. Android 라이브러리 준비
 
+Windows에서 빌드 도구를 처음 설치한다면 [개발 환경 설정 가이드](FLUTTER_FFI_ANDROID_SETUP.md)를 참고합니다.
+
 1. Android NDK로 앱이 지원하는 ABI별 `.so`를 빌드합니다. 아래에서는 산출물 이름으로 `libmorseconverter.so`를 사용합니다.
 2. 미리 빌드한 `.so`를 사용하는 경우 Flutter 앱의 `android\app\src\main\jniLibs\<ABI>`에 넣습니다. 예를 들어 ARM64 기기용 파일은 `android\app\src\main\jniLibs\arm64-v8a\libmorseconverter.so`에 둡니다. `x86_64` 에뮬레이터를 사용한다면 그 ABI용 파일도 따로 필요합니다.
 3. 앱에 패키징된 `.so`에서 `native_CreateConverter`, `native_ReleaseConverter`, `native_ConvertToMorseCode`, `native_ConvertFromMorseCode`가 공개 심볼인지 확인합니다. 변환 함수 두 개는 구버전에서도 이름이 같으므로, 함수 이름이 조회된다는 것만으로 새 시그니처를 지원한다고 판단하지 않습니다. **Dart 바인딩, `.so`, 코드북 JSON을 같은 버전으로 교체**해야 합니다.
