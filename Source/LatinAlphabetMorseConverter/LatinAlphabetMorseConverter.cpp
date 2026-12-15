@@ -49,7 +49,7 @@ wstring FLatinAlphabetMorseConverter::Encode(const wstring& InString)
 			return L"두가지 이상의 언어가 감지되었습니다.";
 	}
 
-	if (EngCount && !KoreanCount)
+	if (!GivenString.empty() && !KoreanCount)
 	{
 		ResultCode = encode_Inner(GivenString, MorseCodeBook);
 		ResultCode = addBlankSpaces(ResultCode, L"   ", L"", L"       ");

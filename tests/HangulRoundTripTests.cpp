@@ -263,6 +263,48 @@ int main()
     roundTrip(L"", korean);
     roundTrip(L"", english);
 
+    struct FPunctuationCase
+    {
+      const char* text;
+      const char* morse;
+    };
+    const FPunctuationCase punctuation[] = {
+      { ".", ".-.-.-" }, { ",", "--..--" }, { ":", "---..." },
+      { "?", "..--.." }, { "'", ".----." }, { "-", "-....-" },
+      { "/", "-..-." }, { "(", "-.--." }, { ")", "-.--.-" },
+      { "\"", ".-..-." }, { "=", "-...-" }, { "+", ".-.-." },
+      { "@", ".--.-." },
+    };
+    for (NativeMorseConverter* converter : { english, korean })
+    {
+      for (const auto& entry : punctuation)
+      {
+        std::string spacedMorse;
+        for (const char* symbol = entry.morse; *symbol; ++symbol)
+        {
+          if (!spacedMorse.empty())
+            spacedMorse += ' ';
+          spacedMorse += *symbol;
+        }
+        require(convert(true, entry.text, converter) == spacedMorse, "Incorrect punctuation encoding");
+        const std::string decoded = convert(false, spacedMorse, converter);
+        if (decoded != entry.text)
+        {
+          std::cerr << "Punctuation mismatch: " << entry.text << " decoded as " << decoded << '\n';
+          throw std::runtime_error("Incorrect punctuation decoding");
+        }
+      }
+      require(convert(true, utf8.to_bytes(L"\u00D7"), converter) == "- . . -",
+        "Incorrect multiplication encoding");
+      roundTrip(L"123", converter);
+      roundTrip(L"?...", converter);
+    }
+    require(convert(false, "- . . -", english) == "X", "English multiplication alias changed X decoding");
+    require(convert(false, "- . . -", korean) == utf8.to_bytes(L"\u314B"),
+      "Korean multiplication alias changed jamo decoding");
+    roundTrip(L"A/B: 'C' + 1 = 2 @ \"D\".", english);
+    roundTrip(L"\uAC00/\uB098: '\uB2E4' + 1 = 2 @ \"\uB77C\".", korean);
+
     FHangulParser parserConverter;
     ICodeConverter& parser = parserConverter;
     require(parser.Initilize(defaultCodeBookPaths()) == ECodeBookStatus::Ok, "Parser initialization failed");
@@ -274,7 +316,7 @@ int main()
     testCodeBookInitialization();
     testFfiHandles(rawCodeBooks);
 
-    std::cout << "PASS: 11226 Korean round trips, English, empty input, compound vowels, "
+    std::cout << "PASS: 11226 Korean round trips, English, punctuation, empty input, compound vowels, "
       "FFI buffer contracts, FFI handles, and codebook initialization errors.\n";
     return 0;
   }

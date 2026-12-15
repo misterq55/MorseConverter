@@ -21,6 +21,53 @@ try {
         ' /Fe:HangulRoundTripTests.exe'
     & $env:ComSpec /d /c $command
     if ($LASTEXITCODE -ne 0) { throw 'Regression test build failed.' }
+    $consoleSources = @($sources | Where-Object { $_ -notlike '*HangulRoundTripTests.cpp*' })
+    $consoleSources += '"' + (Join-Path $repo 'Source\main.cpp') + '"'
+    $consoleCommand = 'call "' + $vcvars + '" >nul && cd /d "' + $buildDirectory +
+        '" && cl /nologo /EHsc /std:c++17 /utf-8 /O2 ' + ($consoleSources -join ' ') +
+        ' /Fe:ConsoleTests.exe'
+    & $env:ComSpec /d /c $consoleCommand
+    if ($LASTEXITCODE -ne 0) { throw 'Console test build failed.' }
+
+    function Invoke-ConsoleTest([byte[]]$inputBytes) {
+        $start = New-Object System.Diagnostics.ProcessStartInfo
+        $start.FileName = Join-Path $buildDirectory 'ConsoleTests.exe'
+        $start.WorkingDirectory = $repo
+        $start.UseShellExecute = $false
+        $start.RedirectStandardInput = $true
+        $start.RedirectStandardOutput = $true
+        $start.RedirectStandardError = $true
+        $start.StandardOutputEncoding = New-Object System.Text.UTF8Encoding($false, $true)
+        $process = [System.Diagnostics.Process]::Start($start)
+        try {
+            $process.StandardInput.BaseStream.Write($inputBytes, 0, $inputBytes.Length)
+            $process.StandardInput.Close()
+            $output = $process.StandardOutput.ReadToEnd()
+            $errorOutput = $process.StandardError.ReadToEnd()
+            $process.WaitForExit()
+            return @{ Output = $output; ErrorOutput = $errorOutput; ExitCode = $process.ExitCode }
+        }
+        finally { $process.Dispose() }
+    }
+
+    $utf8 = New-Object System.Text.UTF8Encoding($false, $true)
+    $multiply = [string][char]0x00D7
+    $koreanResult = [string][char]0x314B
+    $console = Invoke-ConsoleTest ($utf8.GetBytes($multiply + "`n"))
+    $output = $console.Output.Replace("`r`n", "`n")
+    if ($console.ExitCode -ne 0 -or
+        ($output -ne "- . . -`nX`n" -and $output -ne "- . . -`n$koreanResult`n")) {
+        throw "UTF-8 console conversion failed: $($console.ErrorOutput)"
+    }
+    $console = Invoke-ConsoleTest ($utf8.GetBytes("`n"))
+    if ($console.ExitCode -ne 0 -or $console.Output.Replace("`r`n", "`n") -ne "`n`n") {
+        throw 'Empty console input failed.'
+    }
+    $console = Invoke-ConsoleTest ([byte[]](0xC3, 0x0A))
+    if ($console.ExitCode -eq 0 -or $console.ErrorOutput -notmatch 'Invalid UTF-8') {
+        throw 'Invalid UTF-8 console input was not rejected.'
+    }
+    Write-Output 'PASS: UTF-8 console input, output, empty input, and invalid input.'
     Push-Location $repo
     try {
         & (Join-Path $buildDirectory 'HangulRoundTripTests.exe')

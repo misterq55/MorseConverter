@@ -3,8 +3,16 @@
 
 #include <iostream>
 #include <fstream>
+#include <codecvt>
+#include <locale>
+#include <stdexcept>
 #include <string>
 #include <vector>
+#ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
+#include <windows.h>
+#endif
 #include "HangulParser/HangulParser.h"
 #include "MorseConverter/MorseConverter.h"
 #include "LatinAlphabetMorseConverter/LatinAlphabetMorseConverter.h"
@@ -13,6 +21,41 @@
 #include "jsoncpp/json/json.h"
 
 using namespace std;
+
+void addMorsePunctuation(Json::Value& fromCode, Json::Value& toCode)
+{
+  struct FPunctuation
+  {
+    const char* Character;
+    const char* Morse;
+    int Key;
+  };
+  const FPunctuation entries[] = {
+    { ":", "---...", 377 },
+    { "'", ".----.", 484 },
+    { "\"", ".-..-.", 448 },
+    { "=", "-...-", 203 },
+    { "+", ".-.-.", 151 },
+    { "@", ".--.-.", 457 },
+  };
+
+  Json::Value entry;
+  entry["key"] = "/";
+  entry["value"] = "-..-.";
+  toCode["43"] = entry;
+  for (size_t i = 0; i < sizeof(entries) / sizeof(entries[0]); ++i)
+  {
+    entry["key"] = entries[i].Key;
+    entry["value"] = entries[i].Character;
+    fromCode[std::to_string(43 + i)] = entry;
+    entry["key"] = entries[i].Character;
+    entry["value"] = entries[i].Morse;
+    toCode[std::to_string(44 + i)] = entry;
+  }
+  entry["key"] = "\xC3\x97";
+  entry["value"] = "-..-";
+  toCode["50"] = entry;
+}
 
 void makeEnglishMorseCodeBook() {
 
@@ -164,7 +207,7 @@ void makeEnglishMorseCodeBook() {
   codeValue["value"] = "0";
   fromCode["35"] = codeValue;
 
-  codeValue["key"] = 355;
+  codeValue["key"] = 608;
   codeValue["value"] = "-";
   fromCode["36"] = codeValue;
 
@@ -362,14 +405,11 @@ void makeEnglishMorseCodeBook() {
   codeValue["value"] = "..--..";
   toCode["41"] = codeValue;
 
-  codeValue["key"] = "/";
-  codeValue["value"] = "-..-.";
-  toCode["42"] = codeValue;
-
   codeValue["key"] = " ";
   codeValue["value"] = "/";
   toCode["42"] = codeValue;
 
+  addMorsePunctuation(fromCode, toCode);
   root["fromCode"] = fromCode;
   root["toCode"] = toCode;
 
@@ -530,7 +570,7 @@ void makeKoreanMorseCodeBook()
   codeValue["value"] = "0";
   fromCode["35"] = codeValue;
 
-  codeValue["key"] = 355;
+  codeValue["key"] = 608;
   codeValue["value"] = "-";
   fromCode["36"] = codeValue;
 
@@ -728,14 +768,11 @@ void makeKoreanMorseCodeBook()
   codeValue["value"] = "..--..";
   toCode["41"] = codeValue;
 
-  codeValue["key"] = "/";
-  codeValue["value"] = "-..-.";
-  toCode["42"] = codeValue;
-
   codeValue["key"] = " ";
   codeValue["value"] = "/";
   toCode["42"] = codeValue;
 
+  addMorsePunctuation(fromCode, toCode);
   root["fromCode"] = fromCode;
   root["toCode"] = toCode;
 
@@ -1760,17 +1797,67 @@ void read_json(const string& jsonPath)
   //std::cout << age << std::endl;
 }
 
+namespace
+{
+#ifdef _WIN32
+  bool useUnicodeConsole(DWORD handleId, int descriptor)
+  {
+    DWORD mode;
+    if (!GetConsoleMode(GetStdHandle(handleId), &mode))
+      return false;
+    if (_setmode(descriptor, _O_U16TEXT) == -1)
+      throw ios_base::failure("Failed to configure Unicode console");
+    return true;
+  }
+#endif
+
+#ifdef _WIN32
+  using Utf8Converter = wstring_convert<codecvt_utf8_utf16<wchar_t>>;
+#else
+  using Utf8Converter = wstring_convert<codecvt_utf8<wchar_t>>;
+#endif
+
+  bool readConsoleLine(wstring& line)
+  {
+#ifdef _WIN32
+    if (useUnicodeConsole(STD_INPUT_HANDLE, _fileno(stdin)))
+      return static_cast<bool>(getline(wcin, line));
+#endif
+    string bytes;
+    if (!getline(cin, bytes))
+      return false;
+    if (!bytes.empty() && bytes.back() == '\r')
+      bytes.pop_back();
+    Utf8Converter utf8;
+    line = utf8.from_bytes(bytes);
+    if (utf8.converted() != bytes.size())
+      throw range_error("Incomplete UTF-8 input");
+    return true;
+  }
+
+  bool writeConsoleLine(const wstring& line)
+  {
+#ifdef _WIN32
+    if (useUnicodeConsole(STD_OUTPUT_HANDLE, _fileno(stdout)))
+    {
+      wcout << line << L'\n';
+      return static_cast<bool>(wcout);
+    }
+#endif
+    Utf8Converter utf8;
+    cout << utf8.to_bytes(line) << '\n';
+    return static_cast<bool>(cout);
+  }
+}
+
 int main()
 {
-	/*wcin.imbue(locale("korean"));
-	wcout.imbue(locale("korean"));*/
-
   // ICodeConverter *CodeConverter = new FHangulParser();
   // ICodeConverter* CodeConverter = new FMorseConverter();
-  // ICodeConverter* CodeConverter = new FLatinAlphabetMorseConverter();
+  ICodeConverter* CodeConverter = new FLatinAlphabetMorseConverter();
   // ICodeConverter* CodeConverter = new FHangulMorseConverter();
 
-  ICodeConverter* CodeConverter = new FBinaryConverter();
+  // ICodeConverter* CodeConverter = new FBinaryConverter();
 
   const vector<FCodeBookPath> CodeBookPaths = {
     { ECodeBookId::EnglishMorse, "Json/MorseEnglishCodeBook.json" },
@@ -1785,21 +1872,53 @@ int main()
   const ECodeBookStatus InitStatus = CodeConverter->Initilize(CodeBookPaths);
   if (InitStatus != ECodeBookStatus::Ok)
   {
-    wcerr << L"Failed to load codebooks. status=" << static_cast<int>(InitStatus) << endl;
+    cerr << "Failed to load codebooks. status=" << static_cast<int>(InitStatus) << endl;
     delete CodeConverter;
     return 1;
   }
 
   wstring str;
 
-  getline(wcin, str);
+  try
+  {
+    if (!readConsoleLine(str))
+    {
+      cerr << "Failed to read console input." << endl;
+      delete CodeConverter;
+      return 1;
+    }
 
-  wstring Code = CodeConverter->Encode(str);
-  wstring ConvertedString = CodeConverter->Decode(Code);
-  // wstring ConvertedString = CodeConverter->Decode(str);
+    wstring Code;
+    wstring ConvertedString;
+    if (!str.empty())
+    {
+      Code = CodeConverter->Encode(str);
+      ConvertedString = CodeConverter->Decode(Code);
+      while (!Code.empty() && Code.back() == L'\0')
+        Code.pop_back();
+      while (!ConvertedString.empty() && ConvertedString.back() == L'\0')
+        ConvertedString.pop_back();
+    }
 
-  wcout << Code << endl;
-  wcout << ConvertedString << endl;
+    if (!writeConsoleLine(Code) || !writeConsoleLine(ConvertedString))
+    {
+      cerr << "Failed to write console output." << endl;
+      delete CodeConverter;
+      return 1;
+    }
+  }
+  catch (const range_error&)
+  {
+    cerr << "Invalid UTF-8 input or output." << endl;
+    delete CodeConverter;
+    return 1;
+  }
+  catch (const ios_base::failure& error)
+  {
+    cerr << error.what() << endl;
+    delete CodeConverter;
+    return 1;
+  }
 
   delete CodeConverter;
 

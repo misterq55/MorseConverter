@@ -33,7 +33,8 @@ void FLatinAlphbetMorseCodeBook::buildDictionaries()
     Json::Value codeValue = ToCode[std::to_string(i)];
     if (!codeValue.empty())
     {
-      int key = codeValue["key"].asCString()[0];
+      wstring keyStr = utf8ToWide(codeValue["key"].asString());
+      int key = keyStr.empty() ? 0 : keyStr[0];
       string str = codeValue["value"].asCString();
       wstring value;
       value.assign(str.begin(), str.end());

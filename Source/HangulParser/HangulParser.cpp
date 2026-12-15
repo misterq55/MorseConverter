@@ -132,7 +132,8 @@ wstring FHangulParser::Decode(const wstring& InParsedHangulStr)
 			int MiddleVowerValue = 0;
 			int LastConsonantValue = 0;
 
-			while (InParsedHangulStr[SubIndex] >= L'(' && InParsedHangulStr[SubIndex] <= L'?')
+			while (SubIndex < Index &&
+				(InParsedHangulStr[SubIndex] < L'ㄱ' || InParsedHangulStr[SubIndex] > L'ㅣ'))
 				StringfiedResult += InParsedHangulStr[SubIndex++];
 
 			while (InParsedHangulStr[SubIndex] >= L'ㄱ' && InParsedHangulStr[SubIndex] <= L'ㅎ')
@@ -146,7 +147,8 @@ wstring FHangulParser::Decode(const wstring& InParsedHangulStr)
 			// 초성이 없다면 중성만 입력
 			if (FirstConsonantLetter == L"")
 			{
-				StringfiedResult += MoeumOnlyCodeBook->Decode(MiddleVowerLetter);
+				if (!MiddleVowerLetter.empty())
+					StringfiedResult += MoeumOnlyCodeBook->Decode(MiddleVowerLetter);
 
 				if (InParsedHangulStr[Index] == L' ')
 					StringfiedResult += L' ';

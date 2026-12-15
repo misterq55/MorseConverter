@@ -134,6 +134,9 @@ wstring FMorseConverter::addBlankSpaces(wstring InString, const wstring& LetterI
 {
 	wstring BlankConvertedCode;
 
+	if (InString.empty())
+		return BlankConvertedCode;
+
 	BlankConvertedCode += InString[0];
 
 	for (unsigned int i = 1; i < InString.size(); i++)
